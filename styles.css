@@ -1,0 +1,195 @@
+/* ==========================================================
+   styles.css - shared styles for the Bosch Error Code Hub
+   Pure CSS, no external fonts, scripts or libraries.
+   Dark by default; switches to a light theme only if the
+   visitor's device explicitly prefers light mode.
+   ========================================================== */
+
+/* ---------- Theme colours (change here to restyle everything) ---------- */
+:root {
+  --bg: #0f1216;          /* page background */
+  --surface: #1a1f26;     /* cards and boxes */
+  --surface-2: #232a33;   /* hover / secondary surface */
+  --border: #3a4350;      /* subtle outlines */
+  --text: #f2f5f8;        /* main text (high contrast on --bg) */
+  --muted: #b4bdc8;       /* secondary text */
+  --accent: #4db3ff;      /* links and highlights */
+  --accent-text: #04121f; /* text on accent-coloured buttons */
+  --warn: #ffcc4d;        /* safety note colour */
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #ffffff;
+    --surface: #f3f5f8;
+    --surface-2: #e6eaf0;
+    --border: #b9c1cc;
+    --text: #10151b;
+    --muted: #46505c;
+    --accent: #0a5db0;
+    --accent-text: #ffffff;
+    --warn: #8a5a00;
+  }
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1.125rem;   /* 18px: comfortable on phones */
+  line-height: 1.6;
+}
+
+/* Centered column that stays readable on large screens */
+.wrap {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+h1 { font-size: 1.9rem; line-height: 1.2; margin: 0.5rem 0 0.75rem; }
+h2 { font-size: 1.3rem; margin: 0 0 0.6rem; }
+
+a { color: var(--accent); }
+
+/* Clear keyboard focus for accessibility */
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Header / footer ---------- */
+.site-label {
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+.lead { color: var(--muted); margin: 0 0 1.5rem; }
+
+.site-footer {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Cards (used for each numbered section) ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.1rem;
+  margin: 0 0 1rem;
+}
+
+.card p { margin: 0; }
+
+/* Quick-check list */
+.card ul { margin: 0; padding-left: 1.25rem; }
+.card li { margin: 0 0 0.5rem; }
+.card li:last-child { margin-bottom: 0; }
+
+/* Safety note shown above the checks */
+.safety {
+  color: var(--warn);
+  font-size: 0.95rem;
+  margin: 0 0 0.75rem !important;
+}
+
+/* ---------- Replacement part & tool box ---------- */
+.part-box {
+  border: 2px dashed var(--accent);   /* dashed = "fill me in later" */
+}
+
+.part-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 0.6rem;
+}
+
+.part-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  min-width: 8.5rem;
+}
+
+.part-value { font-weight: 600; }
+
+/* Amazon Associates button */
+.btn {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.75rem 1.1rem;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 0.5rem;
+}
+.btn:hover { filter: brightness(1.1); }
+
+.disclosure {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 0.75rem !important;
+}
+
+/* ---------- "Back to all error codes" link ---------- */
+.back {
+  display: block;
+  text-align: center;
+  padding: 0.9rem 1rem;
+  margin-top: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+.back:hover { background: var(--surface-2); }
+
+/* ---------- Index page: list of error codes ---------- */
+.code-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.code-link {
+  display: block;
+  padding: 1rem 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  text-decoration: none;
+  color: var(--text);
+}
+.code-link:hover { background: var(--surface-2); border-color: var(--accent); }
+
+.code-name {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.code-desc { color: var(--muted); font-size: 1rem; }
+
+/* Wider screens: show codes in two columns */
+@media (min-width: 40rem) {
+  .code-list { grid-template-columns: 1fr 1fr; }
+}
