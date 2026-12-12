@@ -1,50 +1,291 @@
 <!DOCTYPE html>
-<!-- index.html - landing page linking to all 5 error-code pages -->
+<!-- index-template.html - landing page template with live search & brand filters -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
-  <title>Bosch Washing Machine Error Codes</title>
-  <meta name="description" content="Quick plain-English fixes for common Bosch washing machine error codes.">
+  <title>Appliance Error Codes - ApplianceFixHub</title>
+  <meta name="description" content="Quick plain-English fixes for common appliance error codes.">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .filter-bar {
+      display: grid;
+      gap: 0.75rem;
+      margin: 0 0 1.25rem;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 1rem;
+    }
+    .search-input:focus {
+      outline: 3px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+    .brand-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .pill {
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+    }
+    .pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .result-count {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .code-item[hidden] {
+      display: none;
+    }
+  </style>
 </head>
 <body>
   <main class="wrap">
     <p class="site-label">Error Code Hub</p>
-    <h1>Bosch Washing Machine Error Codes</h1>
+    <h1>Appliance Error Codes</h1>
     <p class="lead">Tap your code for a plain-English meaning and a quick 3-step check.</p>
 
-    <!-- To add a code later: copy one <li> block and point it at the new page -->
-    <ul class="code-list">
-      <li>
-        <a class="code-link" href="error-e17.html">
-          <span class="code-name">E17</span>
-          <span class="code-desc">Water not filling</span>
+    <div class="filter-bar">
+      <input
+        id="codeSearch"
+        class="search-input"
+        type="search"
+        placeholder="Search brand, code, or symptom (e.g. Bosch E15, drain, heating)..."
+        aria-label="Search appliance error codes"
+      >
+      <div class="brand-pills" id="brandPills" role="group" aria-label="Filter by brand">
+        <button type="button" class="pill active" data-brand="all">All (33)</button>
+        <button type="button" class="pill" data-brand="bosch">Bosch (13)</button>
+        <button type="button" class="pill" data-brand="samsung">Samsung (5)</button>
+        <button type="button" class="pill" data-brand="lg">LG (5)</button>
+        <button type="button" class="pill" data-brand="whirlpool">Whirlpool (5)</button>
+        <button type="button" class="pill" data-brand="ge">GE (5)</button>
+      </div>
+      <p class="result-count" id="resultCount">Showing 33 of 33 error codes</p>
+    </div>
+
+    <ul class="code-list" id="codeList">
+      <li class="code-item" data-brand="bosch" data-search="bosch washing machine e19 water not heating heating element">
+        <a class="code-link" href="error-bosch-washer-e19.html">
+          <span class="code-name">Bosch E19</span>
+          <span class="code-desc">Washing Machine &mdash; Water not heating</span>
         </a>
       </li>
-      <li>
-        <a class="code-link" href="error-e18.html">
-          <span class="code-name">E18</span>
-          <span class="code-desc">Water not draining</span>
+      <li class="code-item" data-brand="bosch" data-search="bosch washing machine e17 water not filling water inlet valve">
+        <a class="code-link" href="error-bosch-washer-e17.html">
+          <span class="code-name">Bosch E17</span>
+          <span class="code-desc">Washing Machine &mdash; Water not filling</span>
         </a>
       </li>
-      <li>
-        <a class="code-link" href="error-e19.html">
-          <span class="code-name">E19</span>
-          <span class="code-desc">Water not heating</span>
+      <li class="code-item" data-brand="bosch" data-search="bosch washing machine e18 water not draining drain pump">
+        <a class="code-link" href="error-bosch-washer-e18.html">
+          <span class="code-name">Bosch E18</span>
+          <span class="code-desc">Washing Machine &mdash; Water not draining</span>
         </a>
       </li>
-      <li>
-        <a class="code-link" href="error-e23.html">
-          <span class="code-name">E23</span>
-          <span class="code-desc">Leak detected</span>
+      <li class="code-item" data-brand="bosch" data-search="bosch washing machine e23 leak detected base leak sensor / hose seal">
+        <a class="code-link" href="error-bosch-washer-e23.html">
+          <span class="code-name">Bosch E23</span>
+          <span class="code-desc">Washing Machine &mdash; Leak detected</span>
         </a>
       </li>
-      <li>
-        <a class="code-link" href="error-f21.html">
-          <span class="code-name">F21</span>
-          <span class="code-desc">Motor fault</span>
+      <li class="code-item" data-brand="bosch" data-search="bosch washing machine f21 motor fault drive motor / brushes">
+        <a class="code-link" href="error-bosch-washer-f21.html">
+          <span class="code-name">Bosch F21</span>
+          <span class="code-desc">Washing Machine &mdash; Motor fault</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="bosch" data-search="bosch dishwasher e15 water in base pan or aquastop triggered dishwasher sump seal and float switch">
+        <a class="code-link" href="error-bosch-dishwasher-e15.html">
+          <span class="code-name">Bosch E15</span>
+          <span class="code-desc">Dishwasher &mdash; Water in base pan or AquaStop triggered</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="bosch" data-search="bosch dishwasher e24 drain problem or slow drainage dishwasher drain pump">
+        <a class="code-link" href="error-bosch-dishwasher-e24.html">
+          <span class="code-name">Bosch E24</span>
+          <span class="code-desc">Dishwasher &mdash; Drain problem or slow drainage</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="bosch" data-search="bosch dishwasher e09 heating element or heat pump fault dishwasher heat pump assembly">
+        <a class="code-link" href="error-bosch-dishwasher-e09.html">
+          <span class="code-name">Bosch E09</span>
+          <span class="code-desc">Dishwasher &mdash; Heating element or heat pump fault</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="bosch" data-search="bosch dishwasher e01 power or control module fault dishwasher control module">
+        <a class="code-link" href="error-bosch-dishwasher-e01.html">
+          <span class="code-name">Bosch E01</span>
+          <span class="code-desc">Dishwasher &mdash; Power or control module fault</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="bosch" data-search="bosch washing machine e02 motor or carbon brush fault washing machine motor carbon brushes">
+        <a class="code-link" href="error-bosch-washer-e02.html">
+          <span class="code-name">Bosch E02</span>
+          <span class="code-desc">Washing Machine &mdash; Motor or carbon brush fault</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="bosch" data-search="bosch washing machine e29 water supply or aquastop fault washing machine inlet valve aquastop">
+        <a class="code-link" href="error-bosch-washer-e29.html">
+          <span class="code-name">Bosch E29</span>
+          <span class="code-desc">Washing Machine &mdash; Water supply or AquaStop fault</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="bosch" data-search="bosch washing machine e36 drain pump or drain line blocked washing machine drain pump">
+        <a class="code-link" href="error-bosch-washer-e36.html">
+          <span class="code-name">Bosch E36</span>
+          <span class="code-desc">Washing Machine &mdash; Drain pump or drain line blocked</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="bosch" data-search="bosch washing machine e00 general or non-critical fault code washing machine door lock switch">
+        <a class="code-link" href="error-bosch-washer-e00.html">
+          <span class="code-name">Bosch E00</span>
+          <span class="code-desc">Washing Machine &mdash; General or non-critical fault code</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="samsung" data-search="samsung washing machine 4c water supply error water inlet valve">
+        <a class="code-link" href="error-samsung-washer-4c.html">
+          <span class="code-name">Samsung 4C</span>
+          <span class="code-desc">Washing Machine &mdash; Water supply error</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="samsung" data-search="samsung washing machine 5c drain error drain pump">
+        <a class="code-link" href="error-samsung-washer-5c.html">
+          <span class="code-name">Samsung 5C</span>
+          <span class="code-desc">Washing Machine &mdash; Drain error</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="samsung" data-search="samsung washing machine dc door open or lock error door lock switch assembly">
+        <a class="code-link" href="error-samsung-washer-dc.html">
+          <span class="code-name">Samsung DC</span>
+          <span class="code-desc">Washing Machine &mdash; Door open or lock error</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="samsung" data-search="samsung washing machine ub unbalanced load suspension rods / shock absorbers">
+        <a class="code-link" href="error-samsung-washer-ub.html">
+          <span class="code-name">Samsung UB</span>
+          <span class="code-desc">Washing Machine &mdash; Unbalanced load</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="samsung" data-search="samsung dryer he heating error heating element assembly">
+        <a class="code-link" href="error-samsung-dryer-he.html">
+          <span class="code-name">Samsung HE</span>
+          <span class="code-desc">Dryer &mdash; Heating error</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="lg" data-search="lg washing machine oe drain error drain pump motor">
+        <a class="code-link" href="error-lg-washer-oe.html">
+          <span class="code-name">LG OE</span>
+          <span class="code-desc">Washing Machine &mdash; Drain error</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="lg" data-search="lg washing machine ie water inlet error water inlet valve">
+        <a class="code-link" href="error-lg-washer-ie.html">
+          <span class="code-name">LG IE</span>
+          <span class="code-desc">Washing Machine &mdash; Water inlet error</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="lg" data-search="lg washing machine le locked motor error rotor position sensor (hall sensor)">
+        <a class="code-link" href="error-lg-washer-le.html">
+          <span class="code-name">LG LE</span>
+          <span class="code-desc">Washing Machine &mdash; Locked motor error</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="lg" data-search="lg washing machine de door error door lock switch assembly">
+        <a class="code-link" href="error-lg-washer-de.html">
+          <span class="code-name">LG DE</span>
+          <span class="code-desc">Washing Machine &mdash; Door error</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="lg" data-search="lg dryer d80 80% exhaust vent blockage dryer vent cleaning brush kit">
+        <a class="code-link" href="error-lg-dryer-d80.html">
+          <span class="code-name">LG d80</span>
+          <span class="code-desc">Dryer &mdash; 80% exhaust vent blockage</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="whirlpool" data-search="whirlpool washing machine f5 e2 door or lid lock fault door lock switch assembly">
+        <a class="code-link" href="error-whirlpool-washer-f5-e2.html">
+          <span class="code-name">Whirlpool F5 E2</span>
+          <span class="code-desc">Washing Machine &mdash; Door or lid lock fault</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="whirlpool" data-search="whirlpool washing machine f9 e1 long drain error drain pump">
+        <a class="code-link" href="error-whirlpool-washer-f9-e1.html">
+          <span class="code-name">Whirlpool F9 E1</span>
+          <span class="code-desc">Washing Machine &mdash; Long drain error</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="whirlpool" data-search="whirlpool washing machine f7 e1 basket speed or shift actuator fault shift actuator">
+        <a class="code-link" href="error-whirlpool-washer-f7-e1.html">
+          <span class="code-name">Whirlpool F7 E1</span>
+          <span class="code-desc">Washing Machine &mdash; Basket speed or shift actuator fault</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="whirlpool" data-search="whirlpool washing machine f0 e2 oversuds condition washing machine cleaner tablets">
+        <a class="code-link" href="error-whirlpool-washer-f0-e2.html">
+          <span class="code-name">Whirlpool F0 E2</span>
+          <span class="code-desc">Washing Machine &mdash; Oversuds condition</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="whirlpool" data-search="whirlpool dishwasher f6 e4 float switch or overfill error float switch assembly">
+        <a class="code-link" href="error-whirlpool-dishwasher-f6-e4.html">
+          <span class="code-name">Whirlpool F6 E4</span>
+          <span class="code-desc">Dishwasher &mdash; Float switch or overfill error</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="ge" data-search="ge dishwasher ftd fail to drain error drain pump">
+        <a class="code-link" href="error-ge-dishwasher-ftd.html">
+          <span class="code-name">GE FTD</span>
+          <span class="code-desc">Dishwasher &mdash; Fail to drain error</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="ge" data-search="ge dishwasher h2o water supply error water inlet valve">
+        <a class="code-link" href="error-ge-dishwasher-h2o.html">
+          <span class="code-name">GE H2O</span>
+          <span class="code-desc">Dishwasher &mdash; Water supply error</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="ge" data-search="ge refrigerator ff freezer fan fault evaporator fan motor">
+        <a class="code-link" href="error-ge-refrigerator-ff.html">
+          <span class="code-name">GE FF</span>
+          <span class="code-desc">Refrigerator &mdash; Freezer fan fault</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="ge" data-search="ge refrigerator de defrost system fault defrost heater and thermostat kit">
+        <a class="code-link" href="error-ge-refrigerator-de.html">
+          <span class="code-name">GE DE</span>
+          <span class="code-desc">Refrigerator &mdash; Defrost system fault</span>
+        </a>
+      </li>
+      <li class="code-item" data-brand="ge" data-search="ge washing machine e22 fill timeout error water inlet valve">
+        <a class="code-link" href="error-ge-washer-e22.html">
+          <span class="code-name">GE E22</span>
+          <span class="code-desc">Washing Machine &mdash; Fill timeout error</span>
         </a>
       </li>
     </ul>
@@ -53,5 +294,42 @@
       <p>Code meanings can vary slightly by model. Check your manual if a fix does not match.</p>
     </footer>
   </main>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("codeSearch");
+      const pills = Array.from(document.querySelectorAll(".pill"));
+      const items = Array.from(document.querySelectorAll(".code-item"));
+      const countEl = document.getElementById("resultCount");
+      let activeBrand = "all";
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visible = 0;
+
+        items.forEach((item) => {
+          const brand = item.dataset.brand;
+          const haystack = item.dataset.search;
+          const matchesBrand = activeBrand === "all" || brand === activeBrand;
+          const matchesQuery = !query || haystack.includes(query);
+          const show = matchesBrand && matchesQuery;
+          item.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        countEl.textContent = "Showing " + visible + " of " + items.length + " error codes";
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeBrand = btn.dataset.brand;
+          pills.forEach((p) => p.classList.toggle("active", p === btn));
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener("input", applyFilters);
+    })();
+  </script>
 </body>
 </html>

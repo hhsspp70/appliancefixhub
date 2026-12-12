@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- index-template.html - landing page template with live search & brand filters -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Appliance Error Codes - ApplianceFixHub</title>
+  <meta name="description" content="Quick plain-English fixes for common appliance error codes.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .filter-bar {
+      display: grid;
+      gap: 0.75rem;
+      margin: 0 0 1.25rem;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.75rem 0.95rem;
+      border: 1px solid var(--border);
+      border-radius: 0.65rem;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 1rem;
+    }
+    .search-input:focus {
+      outline: 3px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+    .brand-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .pill {
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill:hover {
+      background: var(--surface-2);
+      border-color: var(--accent);
+    }
+    .pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .result-count {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .code-item[hidden] {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="site-label">Error Code Hub</p>
+    <h1>Appliance Error Codes</h1>
+    <p class="lead">Tap your code for a plain-English meaning and a quick 3-step check.</p>
+
+    <div class="filter-bar">
+      <input
+        id="codeSearch"
+        class="search-input"
+        type="search"
+        placeholder="Search brand, code, or symptom (e.g. Bosch E15, drain, heating)..."
+        aria-label="Search appliance error codes"
+      >
+      <div class="brand-pills" id="brandPills" role="group" aria-label="Filter by brand">
+        <button type="button" class="pill active" data-brand="all">All ({{TOTAL_COUNT}})</button>
+{{BRAND_PILLS}}
+      </div>
+      <p class="result-count" id="resultCount">Showing {{TOTAL_COUNT}} of {{TOTAL_COUNT}} error codes</p>
+    </div>
+
+    <ul class="code-list" id="codeList">
+{{CARDS}}
+    </ul>
+
+    <footer class="site-footer">
+      <p>Code meanings can vary slightly by model. Check your manual if a fix does not match.</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("codeSearch");
+      const pills = Array.from(document.querySelectorAll(".pill"));
+      const items = Array.from(document.querySelectorAll(".code-item"));
+      const countEl = document.getElementById("resultCount");
+      let activeBrand = "all";
+
+      function applyFilters() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visible = 0;
+
+        items.forEach((item) => {
+          const brand = item.dataset.brand;
+          const haystack = item.dataset.search;
+          const matchesBrand = activeBrand === "all" || brand === activeBrand;
+          const matchesQuery = !query || haystack.includes(query);
+          const show = matchesBrand && matchesQuery;
+          item.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        countEl.textContent = "Showing " + visible + " of " + items.length + " error codes";
+      }
+
+      pills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeBrand = btn.dataset.brand;
+          pills.forEach((p) => p.classList.toggle("active", p === btn));
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener("input", applyFilters);
+    })();
+  </script>
+</body>
+</html>
